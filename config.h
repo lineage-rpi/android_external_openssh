@@ -1649,7 +1649,7 @@
 /* #undef socklen_t */
 
 #ifndef SSHDIR
-#define SSHDIR "/data/ssh"
+#define SSHDIR "/data/vendor/ssh"
 #endif
 
 /* Missing options from auto-generated config */
@@ -1658,4 +1658,4 @@
 
 #define _PATH_PRIVSEP_CHROOT_DIR SSHDIR "/empty"
 
-#define _PATH_SSH_PROGRAM "/system/bin/ssh"
+#define _PATH_SSH_PROGRAM "/vendor/bin/ssh"

@@ -1,6 +1,6 @@
 on post-fs-data
-    mkdir /data/ssh 0700 root shell
-    mkdir /data/ssh/empty 0600 root shell
+    mkdir /data/vendor/ssh 0700 root shell
+    mkdir /data/vendor/ssh/empty 0600 root shell
     start init-ssh
 
 service init-ssh /vendor/bin/init-ssh
@@ -15,8 +15,9 @@ on property:sys.boot_completed=1 && property:persist.vendor.sshd.enabled=true
 on property:persist.vendor.sshd.enabled=false
     stop sshd
 
-service sshd /vendor/bin/sshd -f /data/ssh/sshd_config -D
+service sshd /vendor/bin/sshd -f /data/vendor/ssh/sshd_config -D
     user root
     group root
+    seclabel u:r:su:s0
     oneshot
     disabled
